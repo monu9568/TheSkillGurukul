@@ -125,12 +125,14 @@ li {
 
 .container {
   inline-size: min(var(--container-max), 100% - 2 * var(--gutter));
+  max-inline-size: 100%;
   margin-inline: auto;
 }
 
 .section {
   padding-block: var(--section-py);
   position: relative;
+  max-inline-size: 100%;
 }
 
 .section--white {
@@ -199,12 +201,14 @@ li {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  max-inline-size: 100%;
   min-block-size: 3.125rem;
-  padding: 0.75rem 1.5rem;
+  padding: 0.75rem 1.35rem;
   border-radius: var(--radius-pill);
   font-family: var(--font-display);
   font-size: var(--text-sm);
   font-weight: 700;
+  text-align: center;
   text-decoration: none;
   border: 1.5px solid transparent;
   cursor: pointer;
@@ -289,11 +293,12 @@ li {
 /* Container-query adaptive grids */
 .card-grid-container {
   container: cards / inline-size;
+  min-inline-size: 0;
 }
 
 .card-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
 
@@ -317,6 +322,8 @@ li {
 .snap-track {
   display: flex;
   gap: 1rem;
+  max-inline-size: 100%;
+  min-inline-size: 0;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: var(--gutter);

@@ -77,6 +77,7 @@ export function ChallengesAndDemoSection({ onEditSection }: ChallengesAndDemoSec
                     onClick={() => toggleChallenge(idx)}
                     style={{
                       flex: 1,
+                      minInlineSize: 0,
                       display: 'flex',
                       alignItems: 'flex-start',
                       gap: '0.85rem',

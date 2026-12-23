@@ -45,12 +45,12 @@
   --text-base: 1rem;
   --text-lg: clamp(1.0625rem, 1rem + 0.35vw, 1.2rem);
   --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  --text-2xl: clamp(1.625rem, 1.3rem + 1.5vw, 2.5rem);
-  --text-hero: clamp(2.15rem, 1.45rem + 2.9vw, 3.65rem);
+  --text-2xl: clamp(1.45rem, 1.15rem + 1.4vw, 2.5rem);
+  --text-hero: clamp(1.75rem, 1.15rem + 2.8vw, 3.65rem);
 
   /* Layout & Spacing */
   --container-max: 76rem;
-  --gutter: clamp(1rem, 4vw, 2rem);
+  --gutter: clamp(0.875rem, 3.5vw, 2rem);
   --section-py: clamp(3.25rem, 6.5vw, 5.5rem);
 
   /* Radii & Smooth Elevation */

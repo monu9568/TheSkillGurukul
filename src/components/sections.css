@@ -1,7 +1,7 @@
 /* Interactive Pain-Points Checklist */
 .pain-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
   margin-block-end: 1.75rem;
 }
@@ -86,7 +86,7 @@
 /* 5-Step Demo Walkthrough */
 .demo-steps-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   margin-block-end: 2rem;
 }
@@ -219,9 +219,13 @@
 /* 5-Step Method + Transformation Narrative */
 .method-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
   align-items: start;
+}
+
+.method-layout > * {
+  min-inline-size: 0;
 }
 
 @media (min-width: 58rem) {
@@ -309,7 +313,7 @@
 
 .transformation-compare {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
 }
 
@@ -367,9 +371,13 @@
   margin-block-end: 2rem;
 }
 
+.core-program-top > * {
+  min-inline-size: 0;
+}
+
 .core-metrics-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.875rem;
 }
 
@@ -480,6 +488,8 @@
 .experience-tabs {
   display: flex;
   gap: 0.5rem;
+  max-inline-size: 100%;
+  min-inline-size: 0;
   overflow-x: auto;
   scrollbar-width: none;
   scroll-snap-type: inline proximity;
@@ -522,14 +532,18 @@
 
 .experience-showcase {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
-  padding: clamp(1.25rem, 3vw, 2rem);
+  padding: clamp(1.15rem, 3vw, 2rem);
   border-radius: var(--radius-lg);
   background: var(--bg-white);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-card);
   align-items: center;
+}
+
+.experience-showcase > * {
+  min-inline-size: 0;
 }
 
 @media (min-width: 52rem) {
@@ -699,9 +713,13 @@
 /* Contact & Demo Booking Form */
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
   align-items: start;
+}
+
+.contact-grid > * {
+  min-inline-size: 0;
 }
 
 @media (min-width: 56rem) {
@@ -726,6 +744,11 @@
   box-shadow: var(--shadow-soft);
   text-decoration: none;
   color: inherit;
+  min-inline-size: 0;
+}
+
+.contact-info-card > span:last-child {
+  min-inline-size: 0;
 }
 
 .contact-form-card {
@@ -830,10 +853,14 @@
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
   padding-block-end: 2.5rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-grid > * {
+  min-inline-size: 0;
 }
 
 @media (min-width: 44rem) {
@@ -894,11 +921,11 @@
   inset-block-end: 0;
   z-index: 90;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.625rem;
-  padding: 0.625rem max(0.875rem, env(safe-area-inset-left, 0px))
-    max(0.75rem, env(safe-area-inset-bottom, 0px))
-    max(0.875rem, env(safe-area-inset-right, 0px));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.55rem max(0.75rem, env(safe-area-inset-left, 0px))
+    max(0.65rem, env(safe-area-inset-bottom, 0px))
+    max(0.75rem, env(safe-area-inset-right, 0px));
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -908,9 +935,11 @@
 
 .mobile-sticky-bar .btn {
   inline-size: 100%;
-  min-block-size: 2.85rem;
-  padding-inline: 0.75rem;
-  font-size: 0.875rem;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  padding-inline: 0.5rem;
+  font-size: 0.8125rem;
+  white-space: nowrap;
 }
 
 @media (min-width: 64rem) {

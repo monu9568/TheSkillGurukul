@@ -10,9 +10,13 @@
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(2rem, 4.5vw, 3.5rem);
   align-items: center;
+}
+
+.hero-grid > * {
+  min-inline-size: 0;
 }
 
 @media (min-width: 60rem) {
@@ -23,9 +27,11 @@
 
 .hero-badge {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.425rem 0.95rem;
+  gap: 0.45rem;
+  max-inline-size: 100%;
+  padding: 0.425rem 0.875rem;
   border-radius: var(--radius-pill);
   background: var(--bg-white);
   border: 1px solid rgba(37, 99, 235, 0.2);
@@ -121,10 +127,14 @@ a.hero-meta-item:hover {
 .story-card-shell {
   position: relative;
   padding-bottom: 1.25rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 .story-card {
   position: relative;
+  max-inline-size: 100%;
+  min-inline-size: 0;
   border-radius: var(--radius-lg);
   background: var(--bg-white);
   border: 1px solid var(--border-subtle);
@@ -134,10 +144,11 @@ a.hero-meta-item:hover {
 
 .story-card-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.875rem 1.125rem;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
   border-bottom: 1px solid var(--border-subtle);
   background: #fbfcfe;
 }
@@ -207,9 +218,10 @@ a.hero-meta-item:hover {
 }
 
 .story-caption-box {
-  padding: 1rem 1.25rem 1.125rem;
+  padding: 1rem 1rem 1.125rem;
   border-top: 1px solid var(--border-subtle);
   background: var(--bg-white);
+  min-inline-size: 0;
 }
 
 .story-quote {
@@ -227,6 +239,8 @@ a.hero-meta-item:hover {
 .story-stepper {
   display: flex;
   gap: 0.45rem;
+  max-inline-size: 100%;
+  min-inline-size: 0;
   overflow-x: auto;
   scrollbar-width: none;
   scroll-snap-type: inline proximity;
@@ -277,6 +291,7 @@ a.hero-meta-item:hover {
   position: relative;
   margin-block-start: -1rem;
   margin-inline-start: 0.75rem;
+  max-inline-size: calc(100% - 1.5rem);
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
