@@ -1,18 +1,21 @@
-import { Component, useState, type ReactNode } from 'react';
+import { Component, useEffect, useState, type ReactNode } from 'react';
 import { Eye, LayoutDashboard, Pencil } from 'lucide-react';
 import { ChallengesAndDemoSection } from './components/ChallengesAndDemoSection';
 import { FaqAndContactSection } from './components/FaqAndContactSection';
 import { FooterAndMobileBar } from './components/FooterAndMobileBar';
 import { HeroSection } from './components/HeroSection';
+import { LiquidBackdrop, type LiquidThemeId } from './components/LiquidBackdrop';
 import { Navbar } from './components/Navbar';
 import { ProgramAndAudienceSection } from './components/ProgramAndAudienceSection';
 import { SkillsAndMethodSection } from './components/SkillsAndMethodSection';
 import { StoriesAndExperienceSection } from './components/StoriesAndExperienceSection';
+import { ThemeSwitcherPill } from './components/ThemeSwitcherPill';
 import { AdminPanel } from './components/admin/AdminPanel';
 import { StudentVideoPortalModal } from './components/admin/StudentVideoPortalModal';
 import type { EditableSectionKey } from './components/cms/LiveEditBadge';
 import { LiveSectionEditorModal } from './components/cms/LiveSectionEditorModal';
 import { TsgStoreProvider, useTsgStore } from './context/TsgStoreContext';
+import { useLiquidMotion } from './hooks/useLiquidMotion';
 
 class AppErrorBoundary extends Component<
   { children: ReactNode },
@@ -49,11 +52,45 @@ class AppErrorBoundary extends Component<
   }
 }
 
+const THEME_STORAGE_KEY = 'tsg_liquid_theme_v3';
+
+function readInitialTheme(): LiquidThemeId {
+  try {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (
+      saved === 'sanctuary' ||
+      saved === 'classic' ||
+      saved === 'sky' ||
+      saved === 'midnight' ||
+      saved === 'vision' ||
+      saved === 'prism' ||
+      saved === 'ocean'
+    ) {
+      return saved;
+    }
+  } catch {
+    // Ignore storage restriction errors
+  }
+  return 'sanctuary';
+}
+
 function AppShell() {
   const { isAdminAuthenticated, isLiveEditMode, setLiveEditMode } = useTsgStore();
   const [viewMode, setViewMode] = useState<'site' | 'admin'>('site');
   const [editingSectionKey, setEditingSectionKey] = useState<EditableSectionKey | null>(null);
   const [studentPortalOpen, setStudentPortalOpen] = useState(false);
+  const [liquidTheme, setLiquidTheme] = useState<LiquidThemeId>(readInitialTheme);
+
+  const isClassic = liquidTheme === 'classic';
+  useLiquidMotion(viewMode === 'site' && !isClassic);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, liquidTheme);
+    } catch {
+      // Ignore storage write errors
+    }
+  }, [liquidTheme]);
 
   if (viewMode === 'admin') {
     return (
@@ -68,49 +105,58 @@ function AppShell() {
 
   return (
     <>
-      <a href="#main-content" className="skip-link">
-        Skip to content
-      </a>
+      <div
+        className={isClassic ? 'tsg-classic-theme' : 'tsg-liquid-theme'}
+        data-tsg-theme={liquidTheme}
+      >
+        {!isClassic && <LiquidBackdrop theme={liquidTheme} />}
 
-      <Navbar
-        onOpenAdmin={() => setViewMode('admin')}
-        onOpenStudentPortal={() => setStudentPortalOpen(true)}
-      />
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
 
-      <main id="main-content">
-        <HeroSection onEditSection={setEditingSectionKey} />
-        <ChallengesAndDemoSection onEditSection={setEditingSectionKey} />
-        <SkillsAndMethodSection onEditSection={setEditingSectionKey} />
-        <ProgramAndAudienceSection onEditSection={setEditingSectionKey} />
-        <StoriesAndExperienceSection onEditSection={setEditingSectionKey} />
-        <FaqAndContactSection onEditSection={setEditingSectionKey} />
-      </main>
+        <Navbar
+          onOpenAdmin={() => setViewMode('admin')}
+          onOpenStudentPortal={() => setStudentPortalOpen(true)}
+        />
 
-      <FooterAndMobileBar onEditSection={setEditingSectionKey} />
+        <main id="main-content">
+          <HeroSection onEditSection={setEditingSectionKey} />
+          <ChallengesAndDemoSection onEditSection={setEditingSectionKey} />
+          <SkillsAndMethodSection onEditSection={setEditingSectionKey} />
+          <ProgramAndAudienceSection onEditSection={setEditingSectionKey} />
+          <StoriesAndExperienceSection onEditSection={setEditingSectionKey} />
+          <FaqAndContactSection onEditSection={setEditingSectionKey} />
+        </main>
 
-      {isAdminAuthenticated && (
-        <div className="live-edit-bar" role="region" aria-label="Admin live editing controls">
-          <button
-            type="button"
-            className="btn btn--primary"
-            style={{ minBlockSize: '2.35rem', padding: '0.35rem 0.9rem', fontSize: '0.8rem' }}
-            onClick={() => setLiveEditMode(!isLiveEditMode)}
-          >
-            {isLiveEditMode ? <Eye size={14} aria-hidden="true" /> : <Pencil size={14} aria-hidden="true" />}
-            <span>{isLiveEditMode ? 'Exit Edit Mode' : 'Edit Live Site'}</span>
-          </button>
+        <FooterAndMobileBar onEditSection={setEditingSectionKey} />
 
-          <button
-            type="button"
-            className="btn btn--outline"
-            style={{ minBlockSize: '2.35rem', padding: '0.35rem 0.9rem', fontSize: '0.8rem' }}
-            onClick={() => setViewMode('admin')}
-          >
-            <LayoutDashboard size={14} aria-hidden="true" />
-            <span>Admin Dashboard</span>
-          </button>
-        </div>
-      )}
+        <ThemeSwitcherPill activeTheme={liquidTheme} onChangeTheme={setLiquidTheme} />
+
+        {isAdminAuthenticated && (
+          <div className="live-edit-bar" role="region" aria-label="Admin live editing controls">
+            <button
+              type="button"
+              className="btn btn--primary"
+              style={{ minBlockSize: '2.35rem', padding: '0.35rem 0.9rem', fontSize: '0.8rem' }}
+              onClick={() => setLiveEditMode(!isLiveEditMode)}
+            >
+              {isLiveEditMode ? <Eye size={14} aria-hidden="true" /> : <Pencil size={14} aria-hidden="true" />}
+              <span>{isLiveEditMode ? 'Exit Edit Mode' : 'Edit Live Site'}</span>
+            </button>
+
+            <button
+              type="button"
+              className="btn btn--outline"
+              style={{ minBlockSize: '2.35rem', padding: '0.35rem 0.9rem', fontSize: '0.8rem' }}
+              onClick={() => setViewMode('admin')}
+            >
+              <LayoutDashboard size={14} aria-hidden="true" />
+              <span>Admin Dashboard</span>
+            </button>
+          </div>
+        )}
+      </div>
 
       <LiveSectionEditorModal
         sectionKey={editingSectionKey}
